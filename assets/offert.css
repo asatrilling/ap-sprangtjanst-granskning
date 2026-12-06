@@ -1,0 +1,29 @@
+/* Offertlådan på tjänstesidorna – samma formulär som på startsidan (index.html har en egen kopia av koden) */
+.drawer{position:fixed;inset:0;z-index:80;display:grid;justify-items:end}
+.drawer[hidden]{display:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.drawer .panel{position:relative;width:min(520px,100%);height:100%;overflow:auto;background:var(--ink);color:var(--bone);border-left:1px solid rgba(241,238,232,.16);padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);--fg:var(--bone);--muted:var(--granite);--line:rgba(241,238,232,.16)}
+.drawer .panel h2{font:900 clamp(40px,5vw,60px)/.9 var(--f-display);text-transform:uppercase;margin:6px 0 18px;padding:0;border:0}
+.drawer .close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:none;border:0;color:inherit;font:600 .75rem var(--f-mono);letter-spacing:.1em;cursor:pointer;padding:8px}
+.drawer .kicker{font:600 .74rem/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--spark);margin:0}
+.drawer .note{font:400 .78rem/1.5 var(--f-mono);color:var(--granite);margin:0}
+.drawer .note a{color:var(--bone);text-decoration-color:var(--spark)}
+form.interest{display:grid;gap:14px}
+.drawer .field{display:grid;gap:6px;min-width:0}
+.drawer .field label{font:600 .7rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.drawer .field input,.drawer .field textarea{font:inherit;color:var(--fg);background:transparent;border:0;border-bottom:1.5px solid var(--line);padding:10px 0;border-radius:0;width:100%}
+.drawer .field textarea{min-height:96px;resize:vertical}
+.drawer .field input:focus,.drawer .field textarea:focus{outline:none;border-color:var(--spark)}
+.drawer .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drawer .chips{display:flex;flex-wrap:wrap;gap:8px}
+.drawer .chips label{cursor:pointer;position:relative;text-transform:none;letter-spacing:0;font:inherit;color:var(--bone)}
+.drawer .chips input{position:absolute;opacity:0;pointer-events:none}
+.drawer .chips span{display:inline-block;border:1px solid var(--line);padding:.55em .8em;font:500 .85rem/1.1 var(--f-body);transition:all .2s}
+.drawer .chips input:checked+span{background:var(--spark);border-color:var(--spark);color:var(--ink)}
+.drawer .chips input:focus-visible+span{outline:2px solid var(--spark);outline-offset:2px}
+.drawer .err{font:600 .74rem/1.4 var(--f-mono);color:var(--spark);margin:0}
+.drawer .receipt{border:1.5px solid var(--spark);padding:20px;display:grid;gap:10px}
+.drawer .receipt[hidden]{display:none}
+.drawer .receipt h4{margin:0;font:800 28px/1 var(--f-display);text-transform:uppercase}
+.drawer .receipt p{margin:0}
+@media (max-width:820px){.drawer .row2{grid-template-columns:1fr}}
