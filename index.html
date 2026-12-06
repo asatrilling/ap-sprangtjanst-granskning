@@ -440,6 +440,7 @@ form.interest{display:grid;gap:14px}
 .person.has-photo{grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"photo name text" "photo role text"}
 .person .p-photo{grid-area:photo;width:150px;aspect-ratio:4/5;height:auto;object-fit:cover;filter:grayscale(1);transition:filter .5s}
 .person:hover .p-photo{filter:none}
+.tribute .tr-photo{display:block;width:150px;aspect-ratio:4/5;height:auto;object-fit:cover;filter:grayscale(1);margin:0 0 18px}
 .person.has-photo:has(.p-contact){grid-template-areas:"photo name text" "photo role text" "photo . contact"}
 @media (max-width:820px){.person.has-photo{grid-template-columns:1fr;grid-template-areas:"photo" "name" "role" "text"}.person.has-photo:has(.p-contact){grid-template-areas:"photo" "name" "role" "text" "contact"}.person .p-photo{width:140px}}
 /* toppbilden till höger om texten även på smalare skärmar, efter texten på mobil */
@@ -624,6 +625,7 @@ form.interest{display:grid;gap:14px}
     <aside class="tribute" aria-label="Till minne av Lars Haglund">
       <span class="mono tr-eyebrow">Till minne av</span>
       <div class="tr-name">
+        <img class="tr-photo bw" src="assets/img/portratt-lars.webp" width="420" height="525" loading="lazy" alt="Lars Haglund, bergsprängare och Ellas pappa">
         <h3>Lars Haglund</h3>
         <span class="mono">Bergsprängare<!-- · levnadsår när familjen svarat --></span>
       </div>
