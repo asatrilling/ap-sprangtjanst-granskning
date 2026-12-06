@@ -107,7 +107,7 @@ a{color:inherit}
 /* sidhuvud */
 .top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--gutter) 12px;pointer-events:none}
 .top>*{pointer-events:auto}
-:root{--logo:clamp(72px,10.5vw,150px)}
+:root{--logo:clamp(90px,14vw,210px)}
 .top img{height:var(--logo);width:auto;transition:height .35s ease}
 body.scrolled .top img{height:clamp(44px,4.4vw,64px)}
 .top .logo-pos{display:none}
@@ -410,7 +410,7 @@ form.interest{display:grid;gap:14px}
 /* mobil */
 @media (max-width:820px){
   #hero{grid-template-columns:1fr;align-items:start;padding-top:calc(var(--logo) + 24px + env(safe-area-inset-top,0px))}
-  :root{--logo:76px}
+  :root{--logo:96px}
   #hero h1.h{font-size:12.5vw}
   .hero-photo{justify-self:start;width:min(62%,300px);order:-1;margin-top:8px}
   .hero-photo .cap{bottom:-26px}
@@ -447,9 +447,10 @@ form.interest{display:grid;gap:14px}
   <section id="hero" class="wrap" data-ground="ink">
     <canvas id="dust" aria-hidden="true"></canvas>
     <div>
-      <p class="mono muted">Familjeföretag i Enköping · Sedan 1997 · Tredje generationen</p>
-      <h1 class="h" id="heroTitle" aria-label="AP Sprängtjänst"><span class="ln"><span><em>AP Sprängtjänst</em></span></span></h1>
+      <p class="mono muted">AP Sprängtjänst · Familjeföretag i Enköping sedan 1997</p>
+      <h1 class="h" id="heroTitle" aria-label="Bergsprängning"><span class="ln"><span><em>Bergsprängning</em></span></span></h1>
       <p class="tag h split"><span class="ln"><span>Det bergsäkra valet.</span></span></p>
+      <p class="mono muted" style="margin:14px 0 0">Enköping · Stockholm · Uppsala · Västerås · hela Sverige</p>
       <p class="lede">Familjeföretag i tredje generationen, i berget sedan 1997. Vi utför bergsprängning, borrning, hydraulspräckning och schaktarbeten i hela Sverige, från villagrunder och uppdrag i tät bebyggelse till stora projekt inom samhällsbyggnad.</p>
       <div class="hero-cta"><button class="btn solid" type="button" data-interest="">Begär offert →</button><a class="btn" href="#tjanster">Våra tjänster</a><a class="btn" href="#om">Om AP Sprängtjänst</a></div>
       <p class="hero-call mono muted">Eller ring Anders: <a href="tel:+46703431770">070-343 17 70</a></p>
