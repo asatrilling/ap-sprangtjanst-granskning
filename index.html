@@ -45,7 +45,7 @@
     "addressRegion": "Uppsala län",
     "addressCountry": "SE"
   },
-  "areaServed": {"@type": "Country", "name": "Sverige"},
+  "areaServed": [{"@type": "Country", "name": "Sverige"}, {"@type": "City", "name": "Stockholm"}, {"@type": "City", "name": "Uppsala"}, {"@type": "City", "name": "Västerås"}, {"@type": "City", "name": "Enköping"}, {"@type": "AdministrativeArea", "name": "Dalarnas län"}, {"@type": "AdministrativeArea", "name": "Gävleborgs län"}],
   "founder": {"@type": "Person", "name": "Anders Pettersson"},
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -230,8 +230,10 @@ body.light .top a.btn:hover{background:var(--spark);border-color:var(--spark)}
 .person .p-contact:hover{color:var(--spark)}
 .person:has(.p-contact){grid-template-areas:"name text" "role text" ". contact"}
 /* familjefoto: visas när bilden finns (se kommentar i Familjen) */
-.family-photo{margin:0 0 48px;position:relative;aspect-ratio:16/7;overflow:hidden}
-.family-photo img{width:100%;height:100%;object-fit:cover}
+.family-photo{margin:0 0 48px;position:relative;aspect-ratio:3/2;max-width:980px;overflow:hidden}
+.family-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.family-photo figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.unit b.b-long{font-size:clamp(26px,2.6vw,40px);line-height:1;hyphens:manual;overflow-wrap:anywhere}
 .quote{margin:8px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--spark);display:grid;gap:8px}
 .quote p{font:800 clamp(22px,2vw,30px)/1.15 var(--f-display);text-transform:uppercase;margin:0}
 .quote cite{font-style:normal;color:var(--muted)}
@@ -427,6 +429,7 @@ form.interest{display:grid;gap:14px}
   .rail-viewport{overflow-x:auto}
 }
 </style>
+
 <style>.review-banner{position:fixed;top:0;left:0;right:0;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:300;background:#ff7a1a;color:#0b0d10;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;padding:10px 16px;text-align:center;letter-spacing:.02em}header.top{top:34px!important}body{padding-top:34px}@media (max-width:640px){.review-banner{font-size:11px}}</style>
 </head>
 <body>
@@ -461,7 +464,7 @@ form.interest{display:grid;gap:14px}
   <section id="tjanster" data-ground="ink">
     <div class="sec-head wrap">
       <div><p class="mono muted kicker">Våra tjänster</p><h2 class="h split"><span class="ln"><span>Från borrhål</span></span><span class="ln"><span><em>till färdig yta</em></span></span></h2></div>
-      <p class="muted">Tryck på <b>Begär offert</b> så ringer vi upp dig inom en arbetsdag!</p>
+      <p class="muted">Tryck på <b>Begär offert</b> så ringer vi upp dig inom 1–3 arbetsdagar!</p>
     </div>
     <div class="rail-viewport">
       <div class="rail" id="rail">
@@ -479,7 +482,7 @@ form.interest{display:grid;gap:14px}
         </article>
         <article class="card">
           <a class="ph grain" href="borrning.html" tabindex="-1" aria-hidden="true"><img class="bw" src="assets/img/borrvagn-skog.webp" alt="Röd borrvagn borrar i berg i tallskog" loading="lazy"></a>
-          <div class="body"><span class="mono muted">8 borrmaskiner · handhållen borr</span><h3><a href="borrning.html">Borrning</a></h3><p>Åtta borrmaskiner i olika storlekar, som vi servar själva. Där maskinen inte når borrar vi för hand med luftdriven borr.</p><button class="btn" type="button" data-interest="Borrning">Begär offert →</button><a class="more mono" href="borrning.html">Läs mer om borrning</a></div>
+          <div class="body"><span class="mono muted">9 borrvagnar · handhållen borr</span><h3><a href="borrning.html">Borrning</a></h3><p>Nio borrvagnar från Sandvik och Stone, som vi servar själva. Vi borrar för sprängning, spräckning, bultsättning och injektering, och där maskinen inte når borrar vi för hand.</p><button class="btn" type="button" data-interest="Borrning">Begär offert →</button><a class="more mono" href="borrning.html">Läs mer om borrning</a></div>
         </article>
         <article class="card">
           <a class="ph grain" href="hydraulspraeckning.html" tabindex="-1" aria-hidden="true"><img class="bw" src="assets/img/hirado-kort.webp" alt="Hirado stenspräckare monterad på grävmaskin" loading="lazy"></a>
@@ -502,18 +505,18 @@ form.interest{display:grid;gap:14px}
     </div>
     <div class="fleet">
       <article class="fleet-feature">
-        <div class="ph grain"><img class="bw" src="assets/img/borrvagn-skog.webp" alt="Röd borrvagn borrar i berg i tallskog" loading="lazy"></div>
+        <div class="ph grain"><img class="bw" src="assets/img/maskinpark.webp" alt="AP Sprängtjänsts borrvagnar uppställda på rad framför en bergvägg" loading="lazy"></div>
         <div class="fbody">
           <span class="mono" style="color:var(--spark)">Specialbyggt</span>
           <h3>Redskap byggda för jobbet</h3>
           <p>Alla berg är olika, och alla platser också. Därför anpassar och bygger vi egna redskap när ett uppdrag kräver det, och sköter service och reparationer i egen regi. Det betyder färre stopp och maskiner som gör exakt det jobbet behöver.</p>
-          <!-- Visas när familjen gett ett exempel: <p><span class="fill">Fyll i: ett exempel på ett specialbyggt redskap och vad det löser</span></p> -->
+          <p>Ett exempel: en av våra Sandvik Dino 400 är specialbyggd med kortad borrarm. Då kommer vi åt att borra under ledningar, där en vanlig borrvagn inte får plats.</p>
         </div>
       </article>
       <div class="fleet-grid">
-        <a class="unit" href="borrning.html"><b>8</b><span class="mono">Borrmaskiner</span><p>I olika storlekar, från borrvagnar av typen Commando, D3 och 500 till kompakta maskiner för trånga tomter.</p></a>
+        <a class="unit" href="borrning.html"><b>9</b><span class="mono">Borrvagnar</span><p>Fyra Sandvik Commando 130, fyra Sandvik Dino 400 och en Stone Scorpion, från kompakta vagnar för trånga tomter till större för öppna ytor.</p></a>
         <a class="unit" href="sprangning-trangautrymmen.html"><b>Borr</b><span class="mono">Luftdriven, handhållen</span><p>För platser dit ingen maskin når, inpå husknuten eller i källaren.</p></a>
-        <a class="unit" href="hydraulspraeckning.html"><b>Darda</b><span class="mono">C12 · Hydraulspräckning</span><p>Darda C12 och Hirado stenspräckare på grävmaskin. Spräcker berg och sten utan sprängämne, i känsliga miljöer.</p></a>
+        <a class="unit" href="hydraulspraeckning.html"><b class="b-long">Hydraul&shy;spräckning</b><span class="mono">Från handhållen till grävmaskin</span><p>Vi har spräckare från de minsta storlekarna till bland de största som sitter på grävmaskiner. Spräcker berg och sten i känsliga miljöer.</p></a>
         <a class="unit" href="schakt-markarbeten.html"><b>Grävare</b><span class="mono">I olika storlekar</span><p>För schakt, utlastning och efterarbete efter salvan.</p></a>
         <a class="unit" href="schakt-markarbeten.html"><b>Lastare</b><span class="mono">Hjullastare</span><p>Flyttar sprängsten och massor på plats.</p></a>
         <a class="unit" href="schakt-markarbeten.html"><b>Lastbil</b><span class="mono">Egen transport</span><p>Vi kör maskiner och material själva, i rätt tid till rätt plats.</p></a>
@@ -542,7 +545,7 @@ form.interest{display:grid;gap:14px}
       <p class="mono muted kicker">Om AP Sprängtjänst</p>
       <h2 class="h split"><span class="ln"><span>När dammet</span></span><span class="ln"><span>lagt sig</span></span></h2>
       <div class="txt">
-        <p>AP Sprängtjänst är ett familjeägt bergsprängningsföretag från Enköping, med uppdrag i Stockholm, Uppsala, Västerås och hela Sverige. Anders Pettersson lärde sig yrket hos Ellas pappa, bergsprängaren Lars Haglund, och startade firman 1997.</p>
+        <p>AP Sprängtjänst är ett familjeägt bergsprängningsföretag från Enköping, med uppdrag i hela Mellansverige – Stockholm, Uppland, Västerås, Dalarna och Gävleborg – och på andra platser i landet. Anders Pettersson lärde sig yrket hos Ellas pappa, bergsprängaren Lars Haglund, och startade firman 1997.</p>
         <p>Sprängning handlar om mer än själva salvan. Närliggande byggnader, befintliga ledningar och boende i området ställer höga krav på planering, precision och kommunikation.</p>
         <p>I dag driver vi företaget tillsammans i familjen, med tredje generationen i berget. Vi tar ansvar för arbetet, från planering till färdigt resultat. <a class="inline-more" href="#familjen">Möt familjen →</a></p>
         <blockquote class="quote"><p>”Det är mycket problemlösning i vårt arbete. Men vi hittar alltid en väg.”</p><cite class="mono">Anders Pettersson, VD</cite></blockquote>
@@ -568,16 +571,17 @@ form.interest{display:grid;gap:14px}
       <div><dt>Tillstånd och anmälningar</dt><dd>Vi söker tillstånd för sprängning hos Polismyndigheten och anmäler sprängarbetet till räddningstjänsten i god tid innan vi börjar. Ni som kund behöver inte göra något.</dd></div>
       <div><dt>Behörigheter</dt><dd>Våra sprängarbetsledare och sprängarbasar har giltiga certifikat. Intygen visas gärna på begäran.</dd></div>
       <div><dt>Tillstånd för explosiva varor</dt><dd>Vi har tillstånd för hantering av explosiva varor och en utsedd föreståndare som ser till att alla regler och villkor följs. Endast behörig och lämplighetsprövad personal hanterar sprängämnen.</dd></div>
-      <div><dt>Ansvarsförsäkring</dt><dd>Vi har ansvarsförsäkring för sprängarbeten.<!-- Lägg till försäkringsbolag när familjen bekräftat: hos XXXXXXXX --></dd></div>
+      <div><dt>Ansvarsförsäkring</dt><dd>Vi har företags- och ansvarsförsäkring för sprängarbeten hos Länsförsäkringar Uppsala.</dd></div>
       <div><dt>Vibrationer och besiktning</dt><dd>Sprängning nära byggnader planeras efter svensk standard för vibrationer (SS 460 48 66).</dd></div>
       <div><dt>Sprängplan för varje objekt</dt><dd>Vi upprättar sprängplan för varje objekt enligt Arbetsmiljöverkets föreskrifter.</dd></div>
     </dl>
     <details class="trust-more">
       <summary class="mono">Visa fler <span aria-hidden="true">+</span></summary>
       <dl class="trust">
-      <div><dt>Arbetsmiljö och ID06</dt><dd>Vi har en skriftlig arbetsmiljöpolicy och arbetar systematiskt med arbetsmiljön enligt Arbetsmiljöverkets föreskrifter: riskbedömning före varje objekt, rapportering av alla tillbud och en årlig uppföljning. Alla på våra arbetsplatser bär ID06. Policyn skickas gärna på begäran.</dd></div>
+      <div><dt>Arbetsmiljö och ID06</dt><dd>Vi har en skriftlig arbetsmiljöpolicy och arbetar systematiskt med arbetsmiljön enligt Arbetsmiljöverkets föreskrifter: riskbedömning före varje objekt, rapportering av alla tillbud och en årlig uppföljning. Alla på våra arbetsplatser bär ID06. <a href="arbetsmiljopolicy.html">Läs vår arbetsmiljöpolicy</a>.</dd></div>
       <div><dt>Maskiner och utrustning</dt><dd>Maskinerna servas i egen regi enligt dokumenterade rutiner och besiktas regelbundet. Besiktningsprotokoll kan visas på begäran.</dd></div>
       <div><dt>Tillgång till dolhund</dt><dd>Vid behov har vi tillgång till dolhund, en hund som är tränad att hitta odetonerat sprängämne (dolor) i sprängsten och schaktmassor. Det ger extra säkerhet vid utlastning och efterarbete.</dd></div>
+      <div><dt>Höga säkerhetskrav</dt><dd>Vi har vana av uppdrag där säkerhetskraven är höga. Vissa av dem kan vi av säkerhetsskäl inte visa eller berätta om, och det är en del av förtroendet.</dd></div>
       <div><dt>Etablerat företag</dt><dd>Org.nr 556684-3750 · I branschen sedan 1997 · Vi följer AMA Anläggning.</dd></div>
       </dl>
     </details>
@@ -590,9 +594,7 @@ form.interest{display:grid;gap:14px}
       <h2 class="h" aria-label="Familjen bakom AP Sprängtjänst"><span class="split" style="display:block"><span class="ln"><span>Familjen bakom</span></span></span><span class="ln boom" id="famTitle"><span><em>AP Sprängtjänst</em></span></span></h2>
       <p class="muted">Tre generationer i berget. Ni pratar med samma människor från första samtalet till sista blocket.</p>
     </div>
-    <!-- Familjefoto: lägg bilden i assets/img/familjen.webp och ta bort kommentaren runt figure
-    <figure class="family-photo grain"><img class="bw" src="assets/img/familjen.webp" alt="Familjen Pettersson framför borrvagnen" loading="lazy"></figure>
-    -->
+    <figure class="family-photo grain"><img class="bw" src="assets/img/familjen.webp" alt="Anders, Arthur och Allgot framför borrvagnen Stone Scorpion" loading="lazy" width="946" height="710"><figcaption class="mono">Anders, Arthur och Allgot</figcaption></figure>
     <div class="people">
       <div class="person"><h3>Anders</h3><span class="role mono">VD</span><p>Började som lärling hos Lars, startade firman 1997 och har sprängt i över 30 år. Anders vet att varje sprängning börjar långt innan första borren sätts i, och sätter ribban för hur AP arbetar: noggrant, säkert och med respekt för både berget och grannarna.</p><a class="p-contact mono" href="tel:+46703431770">Ring Anders: 070-343 17 70</a></div>
       <div class="person"><h3>Ella</h3><span class="role mono">Ekonomi</span><p>Håller ordning på siffrorna så att resten av familjen kan fokusera på sprängningen. Ella ser till att offerter håller, att fakturor stämmer och att AP är ett bolag man kan lita på, från första samtalet till sista betalningen.</p></div>
@@ -628,11 +630,11 @@ form.interest{display:grid;gap:14px}
         </div>
       </article>
       <article class="proj">
-        <a class="ph grain" href="sprangning-samhallsbyggnad.html" tabindex="-1" aria-hidden="true"><img class="bw" src="assets/img/schakt-ror.webp" alt="Ledningsschakt i sprängt berg med rör" loading="lazy"></a>
+        <a class="ph grain" href="sprangning-samhallsbyggnad.html" tabindex="-1" aria-hidden="true"><img class="bw" src="assets/img/borrvagn-natt.webp" alt="Borrvagn i arbete" loading="lazy"></a>
         <div class="pbody">
-          <span class="mono muted">Elnät · Rotebro</span>
-          <h3><a href="sprangning-samhallsbyggnad.html">Ny elstation, Rotebro</a></h3>
-          <p>Sprängningsarbete för en ny elstation, ett uppdrag som pågått under en längre period.</p>
+          <span class="mono muted">Elnät · Sollefteå · Pågående</span>
+          <h3><a href="sprangning-samhallsbyggnad.html">Ny elledning, Sollefteå</a></h3>
+          <p>Vi spränger och injekterar för en ny elledning uppe i Sollefteå, ett uppdrag med höga krav på säkerhet och planering.</p>
         </div>
       </article>
       <article class="proj">
@@ -681,9 +683,9 @@ form.interest{display:grid;gap:14px}
     </div>
     <div class="news-list">
       <article class="news-item">
-        <div class="news-meta"><span class="mono news-tag">Uppdrag</span><time class="mono muted news-date" datetime="2026-10">Oktober 2026</time></div>
-        <h3>Sprängning för ny elstation i Rotebro</h3>
-        <p>Vi har under en längre period utfört sprängningsarbeten för en ny elstation i Rotebro, norr om Stockholm. Ett uppdrag med höga krav på precision och planering.</p>
+        <div class="news-meta"><span class="mono news-tag">Uppdrag</span><time class="mono muted news-date" datetime="2026-11">November 2026</time></div>
+        <h3>Sprängning och injektering för ny elledning i Sollefteå</h3>
+        <p>Just nu spränger och injekterar vi för en ny elledning uppe i Sollefteå. Ett uppdrag långt hemifrån, med höga krav på säkerhet, precision och planering.</p>
         <a class="news-more mono" href="sprangning-samhallsbyggnad.html">Läs mer om sprängning för samhällsbyggnad</a>
       </article>
       <article class="news-item">
@@ -716,6 +718,11 @@ form.interest{display:grid;gap:14px}
       <figure class="t"><img class="bw" src="assets/img/borrhal-skog.webp" alt="Markerade borrhål på berg i skogen" loading="lazy"><figcaption class="mono">Borrplan</figcaption></figure>
       <figure class="t"><img class="bw" src="assets/img/mattor-slant.webp" alt="Sprängmattor över berg i en slänt" loading="lazy"><figcaption class="mono">Täckt salva</figcaption></figure>
       <figure class="t"><img class="bw" src="assets/img/schakt-gravare.webp" alt="Grävmaskin på täckt berg" loading="lazy"><figcaption class="mono">Utlastning</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/sprackare-block.webp" alt="Hydraulisk spräckare i ett stort stenblock nära ett hus" loading="lazy"><figcaption class="mono">Hydraulspräckning</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/borr-trangt.webp" alt="Borrvagn borrar i berg tätt intill en husvägg" loading="lazy"><figcaption class="mono">Tätt inpå huset</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/borr-stenblock.webp" alt="Borrvagn borrar i ett stenblock, grävmaskin i bakgrunden" loading="lazy"><figcaption class="mono">Borrning</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/dino-skog.webp" alt="Borrvagn Sandvik Dino vid skogskant" loading="lazy"><figcaption class="mono">Sandvik Dino</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/grav-borr-schakt.webp" alt="Grävmaskin med hammare och borrvagn i schakt" loading="lazy"><figcaption class="mono">Schakt och borrning</figcaption></figure>
     </div>
     </div>
   </section>
@@ -731,7 +738,7 @@ form.interest{display:grid;gap:14px}
         <p class="mono muted" style="margin-top:34px">Mejla</p>
         <a class="big-link" href="mailto:info@ap-sprangtjanst.se" style="font-size:clamp(26px,3.2vw,48px)">info@ap-sprangtjanst.se</a>
         <div class="copy-row"><button class="copy" type="button" data-copy="info@ap-sprangtjanst.se">Kopiera adress</button></div>
-        <div class="areas mono muted"><span>Stockholm</span><span>Uppsala</span><span>Västerås</span><span>Enköping</span><span>Hela Sverige</span></div>
+        <div class="areas mono muted"><span>Stockholm</span><span>Uppsala</span><span>Västerås</span><span>Enköping</span><span>Dalarna</span><span>Gävleborg</span><span>Hela Sverige</span></div>
         <div class="b2b">
           <p class="mono" style="color:var(--spark);margin:0">För entreprenörer och beställare</p>
           <p>Behöver ni underlag för upphandling? Vi skickar företagspresentation, certifikat och försäkringsintyg.</p>
@@ -747,7 +754,7 @@ form.interest{display:grid;gap:14px}
       <span class="foot-info">AP Sprängtjänst AB · Org.nr 556684-3750 · Härkeberga Värsta 11, 745 96 Enköping · <a href="tel:+46703431770">070-343 17 70</a> · <a href="mailto:info@ap-sprangtjanst.se">info@ap-sprangtjanst.se</a> · I berget sedan 1997</span>
       <div class="foot-row"><img src="assets/img/logga-negativ.png" alt="AP Sprängtjänst"><!-- Sociala medier: fyll i adresserna och ta bort hidden när kontona är startade -->
         <span class="foot-social" hidden><a href="https://www.facebook.com/">Facebook</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.linkedin.com/company/">LinkedIn</a></span>
-        <span class="foot-links"><a href="bergsprangning.html">Bergsprängning</a><a href="sprangning-samhallsbyggnad.html">Samhällsbyggnad</a><a href="sprangning-trangautrymmen.html">Trånga utrymmen</a><a href="borrning.html">Borrning</a><a href="hydraulspraeckning.html">Hydraulspräckning</a><a href="schakt-markarbeten.html">Schakt och mark</a><a href="integritetspolicy.html">Integritetspolicy</a></span></div>
+        <span class="foot-links"><a href="bergsprangning.html">Bergsprängning</a><a href="sprangning-samhallsbyggnad.html">Samhällsbyggnad</a><a href="sprangning-trangautrymmen.html">Trånga utrymmen</a><a href="borrning.html">Borrning</a><a href="hydraulspraeckning.html">Hydraulspräckning</a><a href="schakt-markarbeten.html">Schakt och mark</a><a href="arbetsmiljopolicy.html">Arbetsmiljöpolicy</a><a href="integritetspolicy.html">Integritetspolicy</a></span></div>
     </footer>
   </section>
 </main>
@@ -777,7 +784,7 @@ form.interest{display:grid;gap:14px}
     <div class="field"><label data-for="ort">Ort / plats</label><input data-id="ort" name="ort" placeholder="t.ex. Bålsta"></div>
   </div>
   <div class="field"><label data-for="besk">Kort om jobbet</label><textarea data-id="besk" name="besk" placeholder="Vad ska göras, ungefär hur mycket berg, hur nära hus?"></textarea></div>
-  <p class="mono muted form-tip" style="margin:0;text-transform:none;letter-spacing:.02em">Vi ringer upp inom en arbetsdag. Har du bilder på berget eller tomten? Mejla dem gärna till <a href="mailto:info@ap-sprangtjanst.se">info@ap-sprangtjanst.se</a>, så går det snabbare att ge pris.</p>
+  <p class="mono muted form-tip" style="margin:0;text-transform:none;letter-spacing:.02em">Vi ringer upp inom 1–3 arbetsdagar. Har du bilder på berget eller tomten? Mejla dem gärna till <a href="mailto:info@ap-sprangtjanst.se">info@ap-sprangtjanst.se</a>, så går det snabbare att ge pris.</p>
   <p class="err mono" style="color:var(--spark);margin:0" hidden></p>
   <button class="btn solid" type="submit">Skicka förfrågan</button>
   <p class="mono muted" style="margin:0;text-transform:none;letter-spacing:.02em">Vi behandlar dina uppgifter enligt vår <a href="integritetspolicy.html">integritetspolicy</a>.</p>
@@ -812,7 +819,7 @@ function buildForm(form,prefix){
     if(!t.length){err.textContent='Välj minst en tjänst.';err.hidden=false;return}
     err.hidden=true;
     const r=form.querySelector('.receipt');
-    r.querySelector('.sum').textContent=`${fd.get('namn')}, ${t.join(', ').toLowerCase()}${fd.get('ort')?' i '+fd.get('ort'):''}. Vi ringer ${fd.get('tel')} inom en arbetsdag.`;
+    r.querySelector('.sum').textContent=`${fd.get('namn')}, ${t.join(', ').toLowerCase()}${fd.get('ort')?' i '+fd.get('ort'):''}. Vi ringer ${fd.get('tel')} inom 1–3 arbetsdagar.`;
     r.hidden=false;form.querySelector('[type=submit]').hidden=true;
   });
 }
@@ -969,7 +976,5 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 document.querySelector('.trust-more').addEventListener('toggle',()=>ScrollTrigger.refresh());
 })();
 </script>
-
-
 </body>
 </html>
