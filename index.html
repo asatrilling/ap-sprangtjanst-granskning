@@ -440,6 +440,7 @@ form.interest{display:grid;gap:14px}
 .person.has-photo{grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"photo name text" "photo role text"}
 .person .p-photo{grid-area:photo;width:150px;aspect-ratio:4/5;height:auto;object-fit:cover;filter:grayscale(1);transition:filter .5s}
 .person:hover .p-photo{filter:none}
+#omdomen[hidden]{display:none!important}
 .tribute .tr-photo{display:block;width:150px;aspect-ratio:4/5;height:auto;object-fit:cover;filter:grayscale(1);margin:0 0 18px}
 .person.has-photo:has(.p-contact){grid-template-areas:"photo name text" "photo role text" "photo . contact"}
 @media (max-width:820px){.person.has-photo{grid-template-columns:1fr;grid-template-areas:"photo" "name" "role" "text"}.person.has-photo:has(.p-contact){grid-template-areas:"photo" "name" "role" "text" "contact"}.person .p-photo{width:140px}}
@@ -672,7 +673,8 @@ form.interest{display:grid;gap:14px}
   </section>
 
   <!-- 5b2. Vad kunderna säger. OBS: EGH-omdömet är ett UTKAST som Erik Hedstad ska ändra och godkänna. Ta bort .q-draft och platshållarkorten innan lansering och lägg bara in godkända omdömen. -->
-  <section id="omdomen" class="wrap" data-ground="ink">
+  <!-- DOLD 2026-12-06 (Åsa): visas igen när 2–3 godkända omdömen finns. Ta då bort hidden och platshållarkorten. -->
+  <section id="omdomen" class="wrap" data-ground="ink" hidden>
     <div class="sec-head">
       <div><p class="mono muted kicker">Omdömen</p><h2 class="h split"><span class="ln"><span>Vad kunderna</span></span><span class="ln"><span><em>säger</em></span></span></h2></div>
       <p class="muted">Många av våra kunder återkommer, år efter år. Här berättar några av dem hur det är att arbeta med oss.</p>
