@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/ikon.png">
 <link rel="apple-touch-icon" href="assets/img/ikon.png">
-<link rel="preload" as="image" href="assets/img/anders-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/familjen.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -431,6 +431,21 @@ form.interest{display:grid;gap:14px}
   *{transition:none!important;animation:none!important}
   .rail-viewport{overflow-x:auto}
 }
+/* familjebilden i toppen (beslut 2026-12-06) */
+.hero-photo{aspect-ratio:4/5;width:min(100%,500px)}
+.hero-photo img{object-position:58% 50%}
+.family-photo.fam-anders{aspect-ratio:3/4;max-width:420px}
+.family-photo.fam-anders img{object-position:50% 15%}
+@media (max-width:820px){.hero-photo{width:100%;max-width:420px}}
+.person.has-photo{grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"photo name text" "photo role text"}
+.person .p-photo{grid-area:photo;width:150px;aspect-ratio:4/5;height:auto;object-fit:cover;filter:grayscale(1);transition:filter .5s}
+.person:hover .p-photo{filter:none}
+.person.has-photo:has(.p-contact){grid-template-areas:"photo name text" "photo role text" "photo . contact"}
+@media (max-width:820px){.person.has-photo{grid-template-columns:1fr;grid-template-areas:"photo" "name" "role" "text"}.person.has-photo:has(.p-contact){grid-template-areas:"photo" "name" "role" "text" "contact"}.person .p-photo{width:140px}}
+/* toppbilden till höger om texten även på smalare skärmar, efter texten på mobil */
+@media (min-width:600px) and (max-width:820px){#hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.hero-photo{order:0;justify-self:end;width:100%;margin-top:0}#hero h1.h{font-size:7vw}}
+@media (max-width:599px){.hero-photo{order:0;margin-top:40px}}
+.hero-photo .cap{top:calc(100% + 8px);bottom:auto}
 </style>
 
 <style>.review-banner{position:fixed;top:0;left:0;right:0;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:300;background:#ff7a1a;color:#0b0d10;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;padding:10px 16px;text-align:center;letter-spacing:.02em}header.top{top:34px!important}body{padding-top:34px}@media (max-width:640px){.review-banner{font-size:11px}}</style>
@@ -458,8 +473,8 @@ form.interest{display:grid;gap:14px}
       <div class="meta mono muted"><span>Egen maskinpark</span><span>Sprängning nära hus</span><span>Bergsprängning i hela Sverige</span></div>
     </div>
     <div class="hero-photo" data-tilt>
-      <div class="frame grain"><img class="bw" src="assets/img/anders-hero.webp" width="775" height="1378" fetchpriority="high" alt="Anders Pettersson, VD på AP Sprängtjänst, med hörselskydd och radio ute på ett sprängjobb"></div>
-      <span class="cap mono muted">Anders Pettersson, VD</span>
+      <div class="frame grain"><img class="bw" src="assets/img/familjen.webp" width="946" height="710" fetchpriority="high" alt="Anders Pettersson med sönerna Arthur och Allgot framför borrvagnen Stone Scorpion"></div>
+      <span class="cap mono muted">Anders med sönerna Arthur och Allgot</span>
     </div>
     <span class="scroll-cue mono muted">Scrolla för att spränga ↓</span>
   </section>
@@ -598,12 +613,12 @@ form.interest{display:grid;gap:14px}
       <h2 class="h" aria-label="Familjen bakom AP Sprängtjänst"><span class="split" style="display:block"><span class="ln"><span>Familjen bakom</span></span></span><span class="ln boom" id="famTitle"><span><em>AP Sprängtjänst</em></span></span></h2>
       <p class="muted">Tre generationer i berget. Ni pratar med samma människor från första samtalet till sista blocket.</p>
     </div>
-    <figure class="family-photo grain"><img class="bw" src="assets/img/familjen.webp" alt="Anders, Arthur och Allgot framför borrvagnen Stone Scorpion" loading="lazy" width="946" height="710"><figcaption class="mono">Anders, Arthur och Allgot</figcaption></figure>
+    <figure class="family-photo grain fam-anders"><img class="bw" src="assets/img/anders-hero.webp" alt="Anders Pettersson, VD på AP Sprängtjänst, med hörselskydd och radio ute på ett sprängjobb" loading="lazy" width="775" height="1378"><figcaption class="mono">Anders Pettersson, VD</figcaption></figure>
     <div class="people">
-      <div class="person"><h3>Anders</h3><span class="role mono">VD</span><p>Började som lärling hos Lars, startade firman 1997 och har sprängt i över 30 år. Anders vet att varje sprängning börjar långt innan första borren sätts i, och sätter ribban för hur AP arbetar: noggrant, säkert och med respekt för både berget och grannarna.</p><a class="p-contact mono" href="tel:+46703431770">Ring Anders: 070-343 17 70</a></div>
+      <div class="person has-photo"><img class="p-photo bw" src="assets/img/portratt-anders.webp" width="420" height="525" loading="lazy" alt="Anders Pettersson, VD på AP Sprängtjänst"><h3>Anders</h3><span class="role mono">VD</span><p>Började som lärling hos Lars, startade firman 1997 och har sprängt i över 30 år. Anders vet att varje sprängning börjar långt innan första borren sätts i, och sätter ribban för hur AP arbetar: noggrant, säkert och med respekt för både berget och grannarna.</p><a class="p-contact mono" href="tel:+46703431770">Ring Anders: 070-343 17 70</a></div>
       <div class="person"><h3>Ella</h3><span class="role mono">Ekonomi</span><p>Håller ordning på siffrorna så att resten av familjen kan fokusera på sprängningen. Ella ser till att offerter håller, att fakturor stämmer och att AP är ett bolag man kan lita på, från första samtalet till sista betalningen.</p></div>
-      <div class="person"><h3>Arthur</h3><span class="role mono">Uppdragsansvarig sprängning</span><p>Tredje generationen i berget, med två generationers erfarenhet i ryggen. Leder uppdragen på plats: planerar borrningen, laddar, säkrar och tar ansvar för varje salva.</p></div>
-      <div class="person"><h3>Allgot</h3><span class="role mono">Transportansvarig</span><p>Tredje generationen, uppvuxen bland borrmaskiner och sprängmattor. Allgot ser till att maskiner, material och utrustning kommer fram till rätt plats i rätt tid, så att jobbet kan börja när det ska.</p></div>
+      <div class="person has-photo"><img class="p-photo bw" src="assets/img/portratt-arthur.webp" width="420" height="524" loading="lazy" alt="Arthur, uppdragsansvarig sprängning på AP Sprängtjänst"><h3>Arthur</h3><span class="role mono">Uppdragsansvarig sprängning</span><p>Tredje generationen i berget, med två generationers erfarenhet i ryggen. Leder uppdragen på plats: planerar borrningen, laddar, säkrar och tar ansvar för varje salva.</p></div>
+      <div class="person has-photo"><img class="p-photo bw" src="assets/img/portratt-allgot.webp" width="420" height="524" loading="lazy" alt="Allgot, transportansvarig på AP Sprängtjänst"><h3>Allgot</h3><span class="role mono">Transportansvarig</span><p>Tredje generationen, uppvuxen bland borrmaskiner och sprängmattor. Allgot ser till att maskiner, material och utrustning kommer fram till rätt plats i rätt tid, så att jobbet kan börja när det ska.</p></div>
       <div class="person"><h3>Emma</h3><span class="role mono">Kommunikationsansvarig</span><p>Spindeln i nätet. Emma ser till att kunder, grannar och samarbetspartner vet vad som händer, när det händer och varför. Ett bra sprängjobb handlar lika mycket om förtroende som om sprängämnen.</p><a class="p-contact mono" href="mailto:info@ap-sprangtjanst.se">info@ap-sprangtjanst.se</a></div>
     </div>
     <aside class="tribute" aria-label="Till minne av Lars Haglund">
