@@ -525,6 +525,12 @@ main section[id]{scroll-margin-top:72px}
 /* Anders-bilden i Familjen får färg när man håller musen över, som de andra bilderna */
 .family-photo img{transition:filter .6s}
 .family-photo:hover img{filter:none}
+
+/* tjänstekorten: rubriken får alltid plats för två rader, så att texten börjar på samma höjd i alla kort */
+.card h3{min-height:calc(2 * .95em);display:flex;align-items:flex-start}
+
+/* utvalda projekt: etiketten får plats för två rader på dator, så att rubrik och text börjar på samma höjd */
+@media (min-width:821px){.proj .pbody>.mono:first-child{display:block;line-height:1.5;min-height:3em}}
 </style>
 
 <style>.review-banner{position:fixed;top:0;left:0;right:0;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:300;background:#ff7a1a;color:#0b0d10;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;padding:10px 16px;text-align:center;letter-spacing:.02em}header.top{top:34px!important}body{padding-top:34px}@media (max-width:640px){.review-banner{font-size:11px}}</style>
