@@ -804,6 +804,7 @@ main section[id]{scroll-margin-top:72px}
       <figure class="t"><img class="bw" src="assets/img/borrning-jarnvag.webp" alt="Borrvagn borrar vid järnvägsspår" loading="lazy"><figcaption class="mono">Borrning på järnväg</figcaption></figure>
       <figure class="t"><img class="bw" src="assets/img/solnedgang-berg.webp" alt="Solnedgång över sprängt berg" loading="lazy"><figcaption class="mono">Arbetsdagens slut</figcaption></figure>
       <figure class="t"><img class="bw" src="assets/img/trangt-utrymme.webp" alt="Borrvagn i en trång port" loading="lazy"><figcaption class="mono">Trångt utrymme</figcaption></figure>
+      <figure class="t"><img class="bw" src="assets/img/verkstad.webp" alt="AP Sprängtjänsts egen verkstad med grävmaskin och borrvagn inne för service" loading="lazy"><figcaption class="mono">Egen verkstad för att kunna laga och serva våra maskiner</figcaption></figure>
       <figure class="w"><img class="bw" src="assets/img/schakt-ror.webp" alt="Schakt med rör och sprängsten" loading="lazy"><figcaption class="mono">Schakt</figcaption></figure>
       <figure class="t"><img class="bw" src="assets/img/borrhal-skog.webp" alt="Markerade borrhål på berg i skogen" loading="lazy"><figcaption class="mono">Borrplan</figcaption></figure>
       <figure class="w"><img class="bw" src="assets/img/borr-sprack-trangt.webp" alt="Borrvagn under ett bjälklag på en byggarbetsplats" loading="lazy"><figcaption class="mono">Borrning och spräckning i trångt utrymme</figcaption></figure>
@@ -937,23 +938,30 @@ if(pre!==null)setTimeout(()=>openDrawer(SERVICES.includes(pre)?pre:''),400);
 const callbar=document.getElementById('callbar');
 new IntersectionObserver(es=>es.forEach(en=>callbar.classList.toggle('away',en.isIntersecting)),{threshold:.15}).observe(document.getElementById('kontakt'));
 
-/* tjänsterna: besökaren bläddrar själv med pilar (Emma 2026-12-12, inte längre låst sidscroll) */
-const rvp=document.getElementById('railVp'),rp=document.getElementById('railPrev'),rn=document.getElementById('railNext'),rbar=document.getElementById('railbar');
-function railState(){const max=rvp.scrollWidth-rvp.clientWidth;rp.disabled=rvp.scrollLeft<=2;rn.disabled=rvp.scrollLeft>=max-2;rbar.style.width=(max>0?Math.min(100,(rvp.scrollLeft+rvp.clientWidth)/rvp.scrollWidth*100):100)+'%'}
-const rstep=()=>{const c=rvp.querySelector('.card');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(c.parentElement).columnGap||0):300};
-rp.addEventListener('click',()=>rvp.scrollBy({left:-rstep(),behavior:reduce?'auto':'smooth'}));
-rn.addEventListener('click',()=>rvp.scrollBy({left:rstep(),behavior:reduce?'auto':'smooth'}));
-rvp.addEventListener('scroll',railState,{passive:true});addEventListener('resize',railState);addEventListener('load',railState);railState();
-
-/* galleriet: pilar åt båda hållen */
-const vp=document.getElementById('driftVp'),gp=document.getElementById('galPrev'),gn=document.getElementById('galNext');
-function galState(){const max=vp.scrollWidth-vp.clientWidth-2;gp.disabled=vp.scrollLeft<=2;gn.disabled=vp.scrollLeft>=max}
-const step=()=>Math.max(260,vp.clientWidth*.75);
-gp.addEventListener('click',()=>vp.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
-gn.addEventListener('click',()=>vp.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
-vp.addEventListener('scroll',galState,{passive:true});
+/* tjänsterna och galleriet: snurrar av sig själva och börjar om, pilar åt båda hållen (Emma 2026-12-12).
+   Pausar när man håller musen över, rör eller bläddrar, när delen inte syns, och om besökaren valt minskad rörelse. */
+function karusell(vp,prev,next,bar,tid){
+  const track=vp.firstElementChild,items=[...track.children];
+  const lagen=()=>{const pl=parseFloat(getComputedStyle(track).paddingLeft)||0,vl=vp.getBoundingClientRect().left;
+    return items.map(it=>Math.round(it.getBoundingClientRect().left-vl+vp.scrollLeft-pl))};
+  const max=()=>vp.scrollWidth-vp.clientWidth;
+  const till=x=>vp.scrollTo({left:x,behavior:reduce?'auto':'smooth'});
+  function fram(){const m=max();if(vp.scrollLeft>=m-4){till(0);return}const t=lagen().find(x=>x>vp.scrollLeft+4);till(t===undefined?m:Math.min(t,m))}
+  function bak(){if(vp.scrollLeft<=4){till(max());return}const l=lagen().filter(x=>x<vp.scrollLeft-4);till(l.length?l[l.length-1]:0)}
+  function state(){if(bar){const m=max();bar.style.width=(m>0?Math.min(100,(vp.scrollLeft+vp.clientWidth)/vp.scrollWidth*100):100)+'%'}}
+  let paus=0,syns=false,haller=false;
+  const vila=()=>{paus=Date.now()+9000};
+  prev.addEventListener('click',()=>{vila();bak()});next.addEventListener('click',()=>{vila();fram()});
+  vp.addEventListener('pointerenter',()=>haller=true);vp.addEventListener('pointerleave',()=>haller=false);
+  ['pointerdown','wheel','touchstart','keydown','focusin'].forEach(e=>vp.addEventListener(e,vila,{passive:true}));
+  new IntersectionObserver(es=>syns=es[0].isIntersecting,{threshold:.35}).observe(vp);
+  vp.addEventListener('scroll',state,{passive:true});addEventListener('resize',state);addEventListener('load',state);state();
+  if(!reduce)setInterval(()=>{if(syns&&!haller&&!document.hidden&&Date.now()>paus&&max()>0)fram()},tid);
+}
+karusell(document.getElementById('railVp'),document.getElementById('railPrev'),document.getElementById('railNext'),document.getElementById('railbar'),4500);
+karusell(document.getElementById('driftVp'),document.getElementById('galPrev'),document.getElementById('galNext'),null,3500);
 /* stor logga överst, krymper när man scrollar */
-const setScrolled=()=>document.body.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',setScrolled,{passive:true});setScrolled();addEventListener('resize',galState);addEventListener('load',galState);galState();
+const setScrolled=()=>document.body.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',setScrolled,{passive:true});setScrolled();
 
 /* kopiera */
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
