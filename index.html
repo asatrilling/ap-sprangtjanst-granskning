@@ -516,6 +516,11 @@ main section[id]{scroll-margin-top:72px}
 @keyframes pilPuls{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-50%) translateX(8px)}}
 @media (max-width:820px){.kar-pil{width:48px;height:48px;font-size:22px}.kar-bak{left:8px}.kar-fram{right:8px}}
 @media (prefers-reduced-motion:reduce){.kar-fram{animation:none}}
+
+/* dra med musen i tjänsterna och galleriet */
+@media (hover:hover) and (pointer:fine){.rail-viewport,.drift-viewport{cursor:grab}}
+.rail-viewport.drar,.drift-viewport.drar{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.drar a,.drar button{pointer-events:none}
 </style>
 
 <style>.review-banner{position:fixed;top:0;left:0;right:0;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:300;background:#ff7a1a;color:#0b0d10;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;padding:10px 16px;text-align:center;letter-spacing:.02em}header.top{top:34px!important}body{padding-top:34px}@media (max-width:640px){.review-banner{font-size:11px}}</style>
@@ -965,6 +970,16 @@ function karusell(vp,prev,next,bar,tid){
   [['kar-bak','←',()=>{vila();bak()}],['kar-fram','→',()=>{vila();fram()}]].forEach(([k,t,f])=>{
     const b=document.createElement('button');b.type='button';b.className='kar-pil '+k;b.textContent=t;b.tabIndex=-1;b.setAttribute('aria-hidden','true');
     b.addEventListener('click',f);wrap.append(b)});
+  /* dra med musen åt båda hållen (Åsa 2026-12-12); pekskärm och styrplatta fungerar som vanligt */
+  let drag=null,dragade=false;
+  vp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,s:vp.scrollLeft};dragade=false;vila()});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!dragade&&Math.abs(dx)>6){dragade=true;vp.classList.add('drar')}if(dragade){vp.scrollLeft=drag.s-dx;e.preventDefault()}});
+  addEventListener('pointerup',()=>{if(!drag)return;const start=drag.s;drag=null;if(!dragade)return;
+    const pos=[...lagen().filter(x=>x<max()),max()],nu=vp.scrollLeft;
+    const mal=nu>start?(pos.find(x=>x>nu-40)??max()):([...pos].reverse().find(x=>x<nu+40)??0);
+    vp.classList.remove('drar');till(mal);vila()});
+  vp.addEventListener('click',e=>{if(dragade){e.preventDefault();e.stopPropagation();dragade=false}},true);
+  vp.addEventListener('dragstart',e=>e.preventDefault());
   const bildMitt=()=>{const ph=track.querySelector('.ph');wrap.style.setProperty('--pil-y',ph?(ph.offsetHeight/2)+'px':'50%')};
   addEventListener('resize',bildMitt);addEventListener('load',bildMitt);bildMitt();
   vp.addEventListener('pointerenter',()=>haller=true);vp.addEventListener('pointerleave',()=>haller=false);
