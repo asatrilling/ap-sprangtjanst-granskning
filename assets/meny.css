@@ -1,0 +1,25 @@
+/* tjänstemenyn i sidhuvudet – fälls ner som ett draperi */
+.meny{position:relative;display:inline-flex}
+.meny-knapp{cursor:pointer}
+.meny-kort{display:none}
+.meny-pil{display:inline-block;width:.55em;height:.55em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg);transition:transform .3s}
+.meny.open .meny-pil{transform:translateY(15%) rotate(-135deg)}
+.meny-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(400px,calc(100vw - 32px));background:#0b0d10;color:#f1eee8;border:1px solid rgba(241,238,232,.18);border-top:3px solid #ff7a1a;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);z-index:60;
+  clip-path:inset(0 0 100% 0);transition:clip-path .38s cubic-bezier(.2,.8,.2,1)}
+.meny.open .meny-panel{clip-path:inset(0 0 0 0)}
+.meny-panel ul{list-style:none;margin:0;padding:6px 0}
+.meny-panel li a{display:flex;flex-direction:column;gap:3px;padding:12px 20px;text-decoration:none;color:inherit;border-left:3px solid transparent;transition:background .2s,border-color .2s}
+.meny-panel li a b{font-weight:700;font-size:1rem;letter-spacing:0;text-transform:none}
+.meny-panel li a span{font-size:.8rem;color:rgba(241,238,232,.62);text-transform:none;letter-spacing:0}
+.meny-panel li a:hover,.meny-panel li a:focus-visible{background:rgba(255,122,26,.12);border-left-color:#ff7a1a;outline:none}
+.meny-panel li a[aria-current] b{color:#ff7a1a}
+.meny-alla{display:block;padding:14px 20px;border-top:1px solid rgba(241,238,232,.14);color:#ff7a1a;text-decoration:none;font-size:.85rem;font-weight:600}
+.meny-alla:hover{text-decoration:underline}
+@media (max-width:820px){
+  .meny-lang{display:none}.meny-kort{display:inline}
+  .meny-knapp{padding-inline:1em}
+}
+@media (prefers-reduced-motion:reduce){.meny-panel,.meny-pil{transition:none}}
+/* startsidan: på ljus mark mörk kontur, som de andra knapparna */
+body.light .top .meny-knapp{color:var(--ink,#0b0d10);background:rgba(241,238,232,.75);border-color:var(--ink,#0b0d10)}
+body.light .top .meny-knapp:hover{background:var(--spark,#ff7a1a);border-color:var(--spark,#ff7a1a)}
