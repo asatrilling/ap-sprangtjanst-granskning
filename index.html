@@ -506,6 +506,16 @@ main section[id]{scroll-margin-top:72px}
 .rail-progress i{transition:width .3s}
 .tj-side{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 @media (max-width:820px){.rail-progress{display:block;margin-top:24px}}
+
+/* stora orange pilar ovanpå bilderna i tjänsterna och galleriet */
+.kar-wrap{position:relative;--pil-y:50%}
+.kar-pil{position:absolute;top:var(--pil-y);transform:translateY(-50%);z-index:5;width:64px;height:64px;border-radius:50%;border:0;background:var(--spark);color:var(--ink);font:700 28px/1 var(--f-mono);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .2s,background .2s}
+.kar-pil:hover{background:var(--bone);transform:translateY(-50%) scale(1.08)}
+.kar-bak{left:calc(var(--gutter) - 8px)}
+.kar-fram{right:calc(var(--gutter) - 8px);animation:pilPuls 2.4s ease-in-out 1.5s 3}
+@keyframes pilPuls{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-50%) translateX(8px)}}
+@media (max-width:820px){.kar-pil{width:48px;height:48px;font-size:22px}.kar-bak{left:8px}.kar-fram{right:8px}}
+@media (prefers-reduced-motion:reduce){.kar-fram{animation:none}}
 </style>
 
 <style>.review-banner{position:fixed;top:0;left:0;right:0;height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:300;background:#ff7a1a;color:#0b0d10;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;padding:10px 16px;text-align:center;letter-spacing:.02em}header.top{top:34px!important}body{padding-top:34px}@media (max-width:640px){.review-banner{font-size:11px}}</style>
@@ -950,6 +960,13 @@ function karusell(vp,prev,next,bar,tid){
   let paus=0,syns=false,haller=false;
   const vila=()=>{paus=Date.now()+9000};
   prev.addEventListener('click',()=>{vila();bak()});next.addEventListener('click',()=>{vila();fram()});
+  /* stora orange pilar ovanpå bilderna, så att man ser att det finns fler (Åsa 2026-12-12) */
+  const wrap=document.createElement('div');wrap.className='kar-wrap';vp.before(wrap);wrap.append(vp);
+  [['kar-bak','←',()=>{vila();bak()}],['kar-fram','→',()=>{vila();fram()}]].forEach(([k,t,f])=>{
+    const b=document.createElement('button');b.type='button';b.className='kar-pil '+k;b.textContent=t;b.tabIndex=-1;b.setAttribute('aria-hidden','true');
+    b.addEventListener('click',f);wrap.append(b)});
+  const bildMitt=()=>{const ph=track.querySelector('.ph');wrap.style.setProperty('--pil-y',ph?(ph.offsetHeight/2)+'px':'50%')};
+  addEventListener('resize',bildMitt);addEventListener('load',bildMitt);bildMitt();
   vp.addEventListener('pointerenter',()=>haller=true);vp.addEventListener('pointerleave',()=>haller=false);
   ['pointerdown','wheel','touchstart','keydown','focusin'].forEach(e=>vp.addEventListener(e,vila,{passive:true}));
   new IntersectionObserver(es=>syns=es[0].isIntersecting,{threshold:.35}).observe(vp);
