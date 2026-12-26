@@ -107,6 +107,9 @@ a{color:inherit}
 /* sidhuvud */
 .top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--gutter) 12px;pointer-events:none}
 .top>*{pointer-events:auto}
+/* bakgrund när man scrollat, så att text inte syns bakom logga och knappar */
+.top{transition:background-color .6s ease}
+body.scrolled .top{background:var(--ground);box-shadow:0 1px 0 var(--line);pointer-events:auto}
 :root{--logo:clamp(90px,14vw,210px)}
 .top img{height:var(--logo);width:auto;transition:height .35s ease}
 body.scrolled .top img{height:clamp(44px,4.4vw,64px)}
@@ -358,7 +361,7 @@ footer{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin
 footer img{height:56px;width:auto}
 .foot-info{text-align:left;line-height:1.7;letter-spacing:.06em}
 .foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
-@media (min-width:1280px){.foot-info{white-space:nowrap}}
+.foot-info{text-wrap:balance}
 
 /* formulär – intresse */
 form.interest{display:grid;gap:14px}

@@ -23,3 +23,8 @@
 /* startsidan: på ljus mark mörk kontur, som de andra knapparna */
 body.light .top .meny-knapp{color:var(--ink,#0b0d10);background:rgba(241,238,232,.75);border-color:var(--ink,#0b0d10)}
 body.light .top .meny-knapp:hover{background:var(--spark,#ff7a1a);border-color:var(--spark,#ff7a1a)}
+/* loggan får aldrig tryckas ihop av knapparna */
+.top>a:first-child{flex:none}
+.top>a:first-child img{max-width:none}
+/* på mobil finns Begär offert redan i den fasta raden längst ner */
+@media (max-width:640px){.top nav .btn.solid{display:none}}
